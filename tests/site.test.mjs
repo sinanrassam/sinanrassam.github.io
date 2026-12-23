@@ -67,6 +67,11 @@ test('LesMills work card covers all three products', () => {
   }
 });
 
+test('current role tech stack lists AWS first', () => {
+  assert.match(html, /<meta name="description" content="[^"]* with AWS, TypeScript, Node\.js and React\.">/);
+  assert.match(html, /<p class="card__stack">AWS · TypeScript · Node\.js · React<\/p>/);
+});
+
 test('selected work links to each live project', () => {
   const cards = [...html.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   const linkFor = (title) => {
