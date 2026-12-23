@@ -7,9 +7,10 @@ import { readFileSync, existsSync } from 'node:fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('page is titled with name and headline', () => {
-  assert.match(html, /<title>Sinan Rassam · Senior Software Engineer<\/title>/);
+  assert.match(html, /<title>Sinan Rassam · Tech Lead<\/title>/);
   assert.match(html, /<h1[^>]*>Sinan Rassam<\/h1>/);
-  assert.match(html, /Senior Software Engineer/);
+  assert.match(html, /<p class="eyebrow">Tech Lead · Auckland, NZ<\/p>/);
+  assert.match(html, /<meta name="description" content="Sinan Rassam is a Tech Lead /);
 });
 
 test('page declares language, charset, viewport and description', () => {
@@ -49,6 +50,13 @@ test('LesMills product work is described in a tense that covers past and current
   assert.match(html, /I've built and run the backend services/);
   assert.match(html, /I've worked across LESMILLS\+/);
   assert.doesNotMatch(html, /I build and run/);
+});
+
+test('about section introduces the current role and team', () => {
+  const about = html.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(about, 'missing about section');
+  assert.match(about, /I'm a Tech Lead/);
+  assert.match(about, /I lead the team behind LESMILLS Content and LESMILLS Instructor Content/);
 });
 
 test('LesMills work card covers all three products', () => {
@@ -107,7 +115,7 @@ test('experience and education rows stack title, organisation and dates on narro
 
 test('every experience and education row marks up its organisation separately', () => {
   const rows = [...html.matchAll(/<ol class="roles">([\s\S]*?)<\/ol>/g)].flatMap((m) => [...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((r) => r[1]));
-  assert.equal(rows.length, 6);
+  assert.equal(rows.length, 7);
   for (const row of rows) {
     assert.match(row, /<strong>[^<]+<\/strong>\s*<span class="roles__org">[^<·]+<\/span>/, `row lacks a separate organisation: ${row}`);
   }
@@ -134,7 +142,8 @@ test('experience lists every role from the CV with its organisation and dates', 
   const rows = [...experience.matchAll(/<strong>([^<]+)<\/strong>\s*<span class="roles__org">([^<]+)<\/span>[\s\S]*?<span class="roles__dates">([^<]+)<\/span>/g)]
     .map(([, title, org, dates]) => [title, org, dates]);
   assert.deepEqual(rows, [
-    ['Senior Software Engineer', 'LesMills International', '2022 to now'],
+    ['Tech Lead', 'LesMills International', '2026 to now'],
+    ['Senior Software Engineer', 'LesMills International', '2022 to 2026'],
     ['Software Engineer', 'LesMills International', '2020 to 2022'],
     ['Junior Software Engineer', 'LesMills International', '2019 to 2020'],
     ['Software Engineer', 'Nexlogic (freelance)', '2015 to now'],
