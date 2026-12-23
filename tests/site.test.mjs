@@ -7,10 +7,10 @@ import { readFileSync, existsSync } from 'node:fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('page is titled with name and headline', () => {
-  assert.match(html, /<title>Sinan Rassam · Tech Lead<\/title>/);
+  assert.match(html, /<title>Sinan Rassam · Technical Lead<\/title>/);
   assert.match(html, /<h1[^>]*>Sinan Rassam<\/h1>/);
-  assert.match(html, /<p class="eyebrow">Tech Lead · Auckland, NZ<\/p>/);
-  assert.match(html, /<meta name="description" content="Sinan Rassam is a Tech Lead /);
+  assert.match(html, /<p class="eyebrow">Technical Lead · Auckland, NZ<\/p>/);
+  assert.match(html, /<meta name="description" content="Sinan Rassam is a Technical Lead /);
 });
 
 test('page declares language, charset, viewport and description', () => {
@@ -55,7 +55,7 @@ test('Les Mills product work is described in a tense that covers past and curren
 test('about section introduces the current role and team', () => {
   const about = html.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];
   assert.ok(about, 'missing about section');
-  assert.match(about, /I'm a Tech Lead/);
+  assert.match(about, /I'm a Technical Lead/);
   assert.match(about, /I lead the team behind LESMILLS Content and LESMILLS Instructor Content/);
 });
 
@@ -147,7 +147,7 @@ test('experience lists every role from the CV with its organisation and dates', 
   const rows = [...experience.matchAll(/<strong>([^<]+)<\/strong>\s*<span class="roles__org">([^<]+)<\/span>[\s\S]*?<span class="roles__dates">([^<]+)<\/span>/g)]
     .map(([, title, org, dates]) => [title, org, dates]);
   assert.deepEqual(rows, [
-    ['Tech Lead', 'Les Mills International', '2026 to now'],
+    ['Technical Lead', 'Les Mills International', '2026 to now'],
     ['Senior Software Engineer', 'Les Mills International', '2022 to 2026'],
     ['Software Engineer', 'Les Mills International', '2020 to 2022'],
     ['Junior Software Engineer', 'Les Mills International', '2019 to 2020'],
