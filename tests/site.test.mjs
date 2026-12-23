@@ -35,18 +35,18 @@ test('external links open in a new tab without exposing the opener', () => {
 });
 
 test('page writes the company and product names in house style', () => {
-  assert.doesNotMatch(html, /Les Mills/i, 'company name should be written LesMills');
+  assert.doesNotMatch(html, /LesMills/, 'company name should be written Les Mills');
   assert.match(html, /LESMILLS\+/);
   assert.match(html, /LESMILLS Instructor/);
   assert.match(html, /LESMILLS Content/);
-  assert.match(html, /LesMills International/);
+  assert.match(html, /Les Mills International/);
 });
 
 test('page does not claim to have built the video streaming technology', () => {
   assert.doesNotMatch(html, /streaming platform/i);
 });
 
-test('LesMills product work is described in a tense that covers past and current work', () => {
+test('Les Mills product work is described in a tense that covers past and current work', () => {
   assert.match(html, /I've built and run the backend services/);
   assert.match(html, /I've worked across LESMILLS\+/);
   assert.doesNotMatch(html, /I build and run/);
@@ -59,9 +59,9 @@ test('about section introduces the current role and team', () => {
   assert.match(about, /I lead the team behind LESMILLS Content and LESMILLS Instructor Content/);
 });
 
-test('LesMills work card covers all three products', () => {
-  const card = html.match(/<article class="card">(?:(?!<\/article>)[\s\S])*<h3>LesMills platforms<\/h3>[\s\S]*?<\/article>/)?.[0];
-  assert.ok(card, 'missing LesMills platforms card');
+test('Les Mills work card covers all three products', () => {
+  const card = html.match(/<article class="card">(?:(?!<\/article>)[\s\S])*<h3>Les Mills platforms<\/h3>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, 'missing Les Mills platforms card');
   for (const product of ['LESMILLS+', 'LESMILLS Instructor', 'LESMILLS Content']) {
     assert.ok(card.includes(product), `card does not mention ${product}`);
   }
@@ -79,7 +79,7 @@ test('selected work links to each live project', () => {
     assert.ok(card, `missing card ${title}`);
     return card.match(/<a\b[^>]*href="([^"]+)"/)?.[1];
   };
-  assert.equal(linkFor('LesMills platforms'), 'https://www.lesmills.com/');
+  assert.equal(linkFor('Les Mills platforms'), 'https://www.lesmills.com/');
   assert.equal(linkFor('Babylon Charitable Trust'), 'https://babylon.org.nz/');
   assert.equal(linkFor('Kiwi Bright'), 'https://brighthousewash.co.nz/');
   assert.equal(linkFor('Homelab'), undefined, 'the homelab is private and has no link');
@@ -147,10 +147,10 @@ test('experience lists every role from the CV with its organisation and dates', 
   const rows = [...experience.matchAll(/<strong>([^<]+)<\/strong>\s*<span class="roles__org">([^<]+)<\/span>[\s\S]*?<span class="roles__dates">([^<]+)<\/span>/g)]
     .map(([, title, org, dates]) => [title, org, dates]);
   assert.deepEqual(rows, [
-    ['Tech Lead', 'LesMills International', '2026 to now'],
-    ['Senior Software Engineer', 'LesMills International', '2022 to 2026'],
-    ['Software Engineer', 'LesMills International', '2020 to 2022'],
-    ['Junior Software Engineer', 'LesMills International', '2019 to 2020'],
+    ['Tech Lead', 'Les Mills International', '2026 to now'],
+    ['Senior Software Engineer', 'Les Mills International', '2022 to 2026'],
+    ['Software Engineer', 'Les Mills International', '2020 to 2022'],
+    ['Junior Software Engineer', 'Les Mills International', '2019 to 2020'],
     ['Software Engineer', 'Nexlogic (freelance)', '2015 to now'],
   ]);
 });
